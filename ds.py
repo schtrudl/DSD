@@ -7,7 +7,7 @@ def delta_sigma_4b_1b_1st(input_value: int, num_samples: int = 15) -> list[int]:
         # A[n] = A[n-1] + X[n] - 15*Y[n] (First-order Delta-Sigma)
         delta = input_value - feedback  # Difference (Delta)
         integrator += delta  # Accumulate (Sigma)
-        output_bit = int(integrator >= 15)
+        output_bit = int(integrator >= 15)  # Quantize
         y.append(output_bit)
         feedback = 15 * output_bit
     return y
