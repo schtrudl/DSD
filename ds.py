@@ -1,15 +1,31 @@
 def delta_sigma_4b_1b_1st(input_value: int, num_samples: int = 15) -> list[int]:
-    assert 0 <= input_value <= 15, "Input value must be a 4-bit number (0-15)"
+    """
+    Implements a first-order 4-bit to 1-bit Delta-Sigma modulator.
+    A[n] = A[n-1] + X[n] - 15*Y[n]
+
+    Args:
+        input_value (int): 4-bit input value (0-15)
+        num_samples (int): Number of output samples to generate
+
+    Returns:
+        list[int]: 1-bit PDM output stream of length `num_samples`
+    """
+    MAX_VALUE = 0b1111
+    assert 0 <= input_value <= MAX_VALUE, (
+        f"Input value must be a 4-bit number (0-{MAX_VALUE})"
+    )
     integrator = 0
     feedback = 0
     y = []
     for n in range(num_samples):
-        # A[n] = A[n-1] + X[n] - 15*Y[n] (First-order Delta-Sigma)
-        delta = input_value - feedback  # Difference (Delta)
-        integrator += delta  # Accumulate (Sigma)
-        output_bit = int(integrator >= 15)  # Quantize
-        y.append(output_bit)
-        feedback = 15 * output_bit
+        # Difference (Delta)
+        delta = input_value - feedback
+        # Accumulate (Sigma)
+        integrator += delta
+        # Quantize
+        y.append(int(integrator >= MAX_VALUE))
+        # Noise feedback
+        feedback = MAX_VALUE * y[-1]
     return y
 
 

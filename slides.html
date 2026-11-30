@@ -62,6 +62,24 @@
         ol.no-bullets {
             list-style-type: none;
         }*/
+
+        .code-with-image {
+            position: relative;
+        }
+
+        .code-with-image pre {
+            box-sizing: border-box;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+        }
+
+        .slide-corner-image {
+            position: absolute;
+            top: 0;
+            right: 0;
+            z-index: 1;
+        }
     </style>
 </head>
 
@@ -86,9 +104,10 @@
                 <h2>Compact Disc</h2>
 
                 <ul>
-                    <li>Introduced in 1982</li>
+                    <li>Red Book standard (1982)</li>
                     <li>Digital optical disc storage format</li>
-                    <li>CD quality: 16-bit @ 44.1kHz PCM audio</li>
+                    <li>CD quality: 16-bit @ 44.1 kHz uncompressed PCM audio</li>
+                    <li>700 MB ... 80 min</li>
                 </ul>
             </section>
 
@@ -127,21 +146,32 @@
                 <section>
                     <h2>Delta Sigma Modulation</h2>
 
-                    <pre><code data-trim data-noescape class="language-python">
-def delta_sigma_4b_1b_1st(input_value: int, num_samples: int = 15) -> list[int]:
-    assert 0 <= input_value <= 15, "Input value must be a 4-bit number (0-15)"
+                    <div class="code-with-image r-stretch">
+                        <pre><code data-trim data-noescape class="language-python">
+def delta_sigma_4b_1b_1st(input_value, num_samples = 15):
+    MAX_VALUE = 0b1111
+    assert 0 <= input_value <= MAX_VALUE, (
+        f"Input value must be a 4-bit number (0-{MAX_VALUE})"
+    )
     integrator = 0
     feedback = 0
     y = []
+    # A[n] = A[n-1] + X[n] - 15*Y[n] First order Delta-Sigma modulator
     for n in range(num_samples):
-        # A[n] = A[n-1] + X[n] - 15*Y[n] (First-order Delta-Sigma)
-        delta = input_value - feedback  # Difference (Delta)
-        integrator += delta  # Accumulate (Sigma)
-        output_bit = int(integrator >= 15)  # Quantize
-        y.append(output_bit)
-        feedback = 15 * output_bit
+        # Difference (Delta)
+        delta = input_value - feedback
+        # Accumulate (Sigma)
+        integrator += delta
+        # Quantize
+        y.append(int(integrator >= MAX_VALUE))
+        # Noise feedback
+        feedback = MAX_VALUE * y[-1]
     return y
-                    </code></pre>
+                        </code></pre>
+                        <img class="slide-corner-image"
+                            style="background-color: rgba(255, 255, 255, 0.25); padding: 5px; margin: 0;"
+                            src="./DSM.svg" alt="Delta sigma modulation diagram">
+                    </div>
                 </section>
 
                 <section>
@@ -165,8 +195,8 @@ def delta_sigma_4b_1b_1st(input_value: int, num_samples: int = 15) -> list[int]:
 
                 <ul>
                     <li>Optical disc: 4.7 GB (HD layer) [+ 700 MB (Red Book layer)]</li>
-                    <li>DSD64 (64 × 44.1 kHz = 2.8224 MHz) using Direct Stream Transfer compression (×2-3)</li>
-                    <li>Up to 6 channels of audio (for 5.1 surround sound)</li>
+                    <li>DSD64 (64 × 44.1 kHz = 2.8224 MHz) using Direct Stream Transfer compression (×2-×3)</li>
+                    <li>Up to 6 channels of audio (for 5.1)</li>
                 </ul>
             </section>
 
