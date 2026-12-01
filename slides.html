@@ -101,13 +101,13 @@
             </section>
 
             <section>
-                <h2>Compact Disc</h2>
+                <h2>Compact Disc Digital Audio (Audio CD)</h2>
 
                 <ul>
-                    <li>Red Book standard (1982)</li>
-                    <li>Digital optical disc storage format</li>
+                    <li>Red Book standard (1980) by Sony and Philips</li>
                     <li>CD quality: 16-bit @ 44.1 kHz uncompressed PCM audio</li>
-                    <li>700 MB ... 80 min</li>
+                    <li>74 min of stereo audio</li>
+                    <li>700 MB of storage capacity</li>
                 </ul>
             </section>
 
@@ -115,8 +115,38 @@
                 <section>
                     <h2>Binary Weighted DAC</h2>
 
+                    <small>as example of Nyquist DAC</small>
+
                     <iframe class="r-stretch"
                         data-src="./circuitjs.html?hideMenu=true&hideSidebar=true&ctz=DwYwlgTgBAZgvAIgIwKgFwM6IAwDpsEECsqYIiSeATAVQOx0DM2AHFQGwCcndqIARoiLZUAB0EJhqAG4QhqALaYhAUwC0SFAD4AUFCjAA7lAAeiGiyhIqli1c5VU8BI4D0u-UdOJGNKHd9sKxsnHAR3PQNoMxdWYMtA+NCEESg5ZHYRCM8Ac29Y2xZbOMDkrI8DYxi7JAcrOnZ7R1gw7Mr8pAam+sakTLLwiuBoii6+oM0qK36WlNR0mnLI4Y7rfyoAFh71jYG0xA2CQeWAGVWp8agWCZnnVIBrFQBPczFWobOYyZ2roKpNvaPF7IN5zNpeL5jTLbTjsAbgkbINY2SydRoovbpa5LTyI76wmFw2apdKUHEGT4UNYE65QWF7UQUVBAnzHTyUpFTFG-fxFBlMqAssFDACG+TsAT8Fj2ChFFBIUAUYEQGgVOTlGUIhBkABMVURcOxNtwWEROIw6MJGEQkOpeOCAPL5RIBdjFFjJFBQDDkYXLKrmOL-LYSvnEtntSHoorbYPwoYB5BdYPbWrNO4R4AmfJ0P50JB0gv0Xbh73KlwltAqRAiwABBJnszE3f5sJwrm2qNY9hhywD0NWECLAIEEDfyXCsGy2nAmG14pZ75krA5FgCCCUcxfM8uosRjd3tLmuAYIJ1xR-lciFZGIwrh75+XKKgq4gAEqIcGNqm9DZtpBXqxEdMwjLChUifFxXxPFxGFRJBbCIXpOz3EDHwHZ94CgSDNHRX9L2vTsiQzYDkFAgcNgg99VnRBhcN5VJCIXYiUMQFhyKGD9kBjPoLxoC8+lvej7xIxAAFUAH0310YBXHACBdCAA"></iframe>
+                </section>
+
+                <section style="font-size: 0.8em">
+                    <h2>Binary Weighted DAC calculations</h2>
+
+                    <iframe style="width: 40rem; height: 20rem"
+                        data-src="./circuitjs.html?hideMenu=true&hideSidebar=true&ctz=DwYwlgTgBAZgvAIgIwKgFwM6IAwDpsEECsqYIiSeATAVQOx0DM2AHFQGwCcndqIARoiLZUAB0EJhqAG4QhqALaYhAUwC0SFAD4AUFCjAA7lAAeiGiyhIqli1c5VU8BI4D0u-UdOJGNKHd9sKxsnHAR3PQNoMxdWYMtA+NCEESg5ZHYRCM8Ac29Y2xZbOMDkrI8DYxi7JAcrOnZ7R1gw7Mr8pAam+sakTLLwiuBoii6+oM0qK36WlNR0mnLI4Y7rfyoAFh71jYG0xA2CQeWAGVWp8agWCZnnVIBrFQBPczFWobOYyZ2roKpNvaPF7IN5zNpeL5jTLbTjsAbgkbINY2SydRoovbpa5LTyI76wmFw2apdKUHEGT4UNYE65QWF7UQUVBAnzHTyUpFTFG-fxFBlMqAssFDACG+TsAT8Fj2ChFFBIUAUYEQGgVOTlGUIhBkABMVURcOxNtwWEROIw6MJGEQkOpeOCAPL5RIBdjFFjJFBQDDkYXLKrmOL-LYSvnEtntSHoorbYPwoYB5BdYPbWrNO4R4AmfJ0P50JB0gv0Xbh73KlwltAqRAiwABBJnszE3f5sJwrm2qNY9hhywD0NWECLAIEEDfyXCsGy2nAmG14pZ75krA5FgCCCUcxfM8uosRjd3tLmuAYIJ1xR-lciFZGIwrh75+XKKgq4gAEqIcGNqm9DZtpBXqxEdMwjLChUifFxXxPFxGFRJBbCIXpOz3EDHwHZ94CgSDNHRX9L2vTsiQzYDkFAgcNgg99VnRBhcN5VJCIXYiUMQFhyKGD9kBjPoLxoC8+lvej7xIxAAFUAH0310YBXHACBdCAA"></iframe>
+
+                    $$
+                    S_{(2)} = b_3 b_2 b_1 b_0
+                    $$
+                    $$
+                    U_{out} = - R_f \frac{U_H}{8R} \bigg(S_{(10)} + b_3 8\epsilon_3 + b_2 4 \epsilon_2 + b_1 2
+                    \epsilon_1 + b_0 \epsilon_0 \bigg)
+                    $$
+                </section>
+
+                <section>
+                    <h2>Binary Weighted DAC</h2>
+
+                    <p>We want that the error introduced by the MSB stays
+                        at least bellow half of the LSB:</p>
+
+                    $$
+                    8 \epsilon_3 \lt \frac{1}{2}
+                    $$
+                    $$ \epsilon_3 \lt \frac{1}{16}
+                    $$
                 </section>
 
                 <section>
@@ -124,15 +154,11 @@
 
                     <iframe class="r-stretch"
                         data-src="./circuitjs.html?hideMenu=true&hideSidebar=true&ctz=DwYwlgTgBAZgvAIgIwKgFwM6IAwDpsEECsqYIiSeATAVQOx0DM2AHFQGwCcndqIARonYAWVAAdBCItlQA3CIhJQAtpkUBTALRIUAPgBQUKMACGGKlAAeiZsKhJhdmi3uPU8BFVFQIAewB2iDSofjAelISRBKhoABZBuCQA9AZGpuZWNthOXlDOeV7uQd5+gZ4yPr5hFFFRMfGeiQgphsZmFtYItlDd+bZFniUBQRWh4bWR9QnJqcYA5pnlLkhUy+zY9qsDMi1pC535+UjreazbzbPA+yMuq2sbd+e7xgDui1RE7PYnH19IdOwnpc3gdWN8NkhOBZjhUPDtgYtIdCTki8sJYTgLq1gCCKFC0Q8wV4MQh4djcch8cT7PjGMFYJjnjjEbSaKcXHSSWS0hTfvYAZtlgCgeT3p8CXlxb8RTyxV8+Stbp8Za85T02XzGIxAQzSVjZQdxVq-qsetqVcAADKI03-L6cP7C3UVMSMy7WzqKyX2+XK53iN3Yj0UU3GqAOs06uEB5D64zQTrdBx2bXLNz+nwjSZMhNZHIp9i3QoZhTlbOXXNdbI9aupmveaOZsuEOPASt15M9QsFBuYpsRFs5xZ1qi5Ov9Es1cvY9vd7rjli9vVNmjTvbDueLrsuYTHC0AeQ3LhEUGEdKgIgGKCgGHIsaHie7nbrl8nyDqD5s3ZP3VfjdLq6Dpc7TDtWJ75H+xQhMM5TQdU74TNE6ANFQTRMry4osA84oOhaGE+oK4ZRoG66gju9yniwFrBsgpoRvRxHLq696XAASiyFhYTSFiaMIVEZi8jbKCYliyBQgLoe8YJcaiWF4RxUAyfiMIWpYiwsF8nL2NgdDqow5w3mAUHoOoiAmIAAQStmpnRbkgRC6ZQRDggZGBGYMMSmQgJiAEEEVnqU46LaU5Xj6RmrnGWgnkmIAgQR+TZXwMNpulyWFbnFpFZmAMEEcWIOifyUKebI6KFjbhbRHmIHArE5VWGxEE5dJIFARD8aVbkrBVnisYgTLWRQjhQLxEKJZojC8KlIadQAqrIIB3i0wBJOAEAGEAA"></iframe>
-                </section>
 
-                <section>
-                    <h2>
-                        Delta Sigma DAC
-                    </h2>
-
-                    <iframe class="r-stretch"
-                        data-src="./circuitjs.html?hideMenu=true&hideSidebar=true&ctz=DwYwlgTgBAZgvAIgIwKgFwM6IMwDokBMArAKYC0AHKmCIkrgUhQQCwCc2bAbAAwDsPbCz7ZUIAEaIibVAAdJCIj1QA3CFNQBbTFPJIUAPgBQUKMAAyUAB6IyBVlB5Q7RLo9TwEyqLMTKA9MamFta29ixQ2ATOxG5RHn5yiYEmZpY2CHYOZFExrs7xsIk+dAgpwelhDlwRLm41CV5JyGVBZgDyoQgUPE6UThQsFM49jShQGLRN5WkAhmggABZdWbW5djzDOQSNO1DiYIgsqiwaUCp8GjPAAGIArgA2DwCCACavJNAZ4ZHRBHzRQqePYHI6tVK3R4vd6fLpINzbKBDAp7YGoUEIY7XczzJYrHpQbjOGqEri7dGHTEnM4qIg0y6KcHBADuXSiTiJ2Gwbm4jQCbWArIyXJ5cW5kSIqOSAqFOHF2Elzk5kr5TLMssyyuiZCJvKK0xlK11CIJes8-IhGvZUEIwwV0VtquuVsVtolgK4VH1FpZbMV3K2+g9XvNasFKyDkU9zkjju9YY1ZFjBC2BLjoedbIITnhTgDNt4TsNwujuajdsGRctbOj2EGMZTkUr8czGSTjbrtTduarvrb3d4IxzhZbxZw2ZtbEB9aQU976rZM6nTYiLF68-Dwvra76SBYq-Xo+r-f3SN6MdPs6lBuPtj3ESvQ8n159C-7jcR8JRG8TbuH7iPPs7w7B04hfBMI0bEkvwaQCzAAJRWH4fjsAEoHCMYySgZk0VgdQEBTcJD00WYrBUK4BS+I51iJIhTx1LDQygfD7HXa4AHMujors3G4gsN2eAA7V4uhQ5FsB4WohlVKAwEEsFrnaKiEHtJU3BYGjGOKAB7CjbxUyTnHEicyGkuDN3HPpjL6UZzKtEyCVU-ofz9bVY3ooMXIyZNhjLdNpX0yMiSQPhRS8uhCCgaDl1gjMx2QSLcmzO1wNbRAUK-ZKYy0m8gIIzZfnQhwgQCvKsqTNwspK3K33S7JckfbZwuQGKIh+WLStqlrtQa1rmpQ6DQuJY47LhIaiR+M1Oos5AhrIQawtG75sjTQdnKWuhBzdH5-Jqmay36AscxTZrI0-ejqtffaLodDzCGajTtSJR7fm8OL9Je60quzfqCq+grYl+4ZYiKtrXA3EAuPo2iPJy7wpjwbByBkWTyK8XBenGDB8O8FRXhwDGkAVImeDYAFPRYRgsQFWYul4VMnAEWpbM8FGSLoIgtEpJNOagdjZjoXohdUfH0aF0nJJ4AhPU2bByaGKg0oQJmnxVpqNoQemUSigr5pG968r4hida2Ka9uUrXETVy7UBY8Ww04jItdyLWzINswLd1l2-vA5jBeFpXVlJGIHAwjWg5Qgkw-d4BlLVgkehst7ihY7MrshjJE6fLPk6aKAEdwJGdWoNGeAxngsZxkXEAoXA2G4YQ6LouXBC4PgHa6HOoCzt3pqsJDlzsLZ-iQPIZIwSlWFQNASEQWZAGCCMN+7bAhl2wGI+FHuHUAn9KRpnufACCCJeB9HhUN7zENil3gj99nhBZkAQIIT5XjgouHtDN-Hye77nwAAgnBMAfw4AIDGCAA"></iframe>
+                    <ul>
+                        <li>Easier to manufacture</li>
+                        <li>MSB is still problematic</li>
+                    </ul>
                 </section>
             </section>
 
@@ -188,14 +214,21 @@ def delta_sigma_4b_1b_1st(input_value, num_samples = 15):
                 </section>
             </section>
 
-            <section style="font-size: 0.9em;">
+            <section style="font-size: 0.7em;">
                 <h2>Packing it up into SACD</h2>
+                <small>Scarlet Book standard introduced by Sony and Philips in 1999</small>
 
-                <img src="./SACD-CD-layers.gif" alt="SACD layering diagram showing the HD and Red Book layers">
+                <img style="margin: 0.2em 0;" src="./SACD-CD-layers.gif"
+                    alt="SACD layering diagram showing the HD and Red Book layers">
 
                 <ul>
                     <li>Optical disc: 4.7 GB (HD layer) [+ 700 MB (Red Book layer)]</li>
-                    <li>DSD64 (64 × 44.1 kHz = 2.8224 MHz) using Direct Stream Transfer compression (×2-×3)</li>
+                    <li>PDM bitstream is packed into Direct Stream Digital (DSD)
+                        <ul>
+                            <li>DSD64 (64 × 44.1 kHz = 2.8224 MHz)</li>
+                            <li>Direct Stream Transfer compression (×2-×3)</li>
+                        </ul>
+                    </li>
                     <li>Up to 6 channels of audio (for 5.1)</li>
                 </ul>
             </section>
@@ -213,6 +246,7 @@ def delta_sigma_4b_1b_1st(input_value, num_samples = 15):
 
     <script src="reveal-dist/reveal.js"></script>
     <script src="reveal-dist/plugin/zoom.js"></script>
+    <script src="reveal-dist/plugin/math.js"></script>
     <script src="reveal-dist/plugin/notes.js"></script>
     <script src="reveal-dist/plugin/markdown.js"></script>
     <script src="reveal-dist/plugin/highlight.js"></script>
@@ -226,7 +260,7 @@ def delta_sigma_4b_1b_1st(input_value, num_samples = 15):
             hash: true,
 
             // Learn about plugins: https://revealjs.com/plugins/
-            plugins: [RevealZoom, RevealNotes, RevealHighlight],
+            plugins: [RevealZoom, RevealNotes, RevealHighlight, RevealMath.KaTeX],
 
             keyboard: {
                 37: 'prev',
