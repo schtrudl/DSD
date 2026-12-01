@@ -41,6 +41,7 @@ def plot_quantization_noise_spectra() -> None:
         10, OVERSAMPLED_PCM_SAMPLE_RATE / 2, 1000
     )
     figure, axis = plt.subplots(figsize=(10, 6))
+    axis.axvspan(20, 20_000, color="yellow", alpha=0.18, zorder=0)
 
     pcm_step = 2 / 2**PCM_BITS
     pcm_noise_variance = pcm_step**2 / 12
