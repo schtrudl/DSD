@@ -74,9 +74,41 @@
             margin: 0;
         }
 
+        .code-over-iframe {
+            position: relative;
+        }
+
+        .code-over-iframe iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .code-over-iframe pre {
+            position: absolute;
+            bottom: 8em;
+            font-size: 0.4em;
+            right: 0;
+            z-index: 1;
+            margin: 0;
+            width: 20em;
+        }
+
+        .code-over-iframe code {
+            background-color: transparent;
+        }
+
         .slide-corner-image {
             position: absolute;
             top: 0;
+            right: 0;
+            z-index: 1;
+        }
+
+        .slide-corner-table {
+            position: absolute;
+            bottom: 0;
             right: 0;
             z-index: 1;
         }
@@ -92,11 +124,15 @@
 
                 <h2>Super Audio CD - What is so super about it?</h2>
 
-                Samo Golež
+                Samo Golež <br>
+
+                <img src="./SACDlogo.svg" alt="SACD Logo" style="background-color: whitesmoke;">
 
 
                 <aside class="notes">
                     How many of you actually heard of Super Audio CD?
+
+                    Not many of you, as expected.
                 </aside>
             </section>
 
@@ -111,7 +147,11 @@
                 </ul>
 
                 <aside class="notes">
-                    Well we all know Audio CD
+                    But hopefully you all know Audio CD.
+                    Maybe the only new information that underlaying Red Book standard
+                    was introduced by Sony and Philips in 1980.
+
+                    Now that we have CD we need to play it and for that we need DAC.
                 </aside>
             </section>
 
@@ -125,7 +165,11 @@
                         data-src="./circuitjs.html?hideMenu=true&hideSidebar=true&ctz=DwYwlgTgBAZgvAIgIwKgFwM6IAwDpsEECsqYIiSeATAVQOx0DM2AHFQGwCcndqIARoiLZUAB0EJhqAG4QhqALaYhAUwC0SFAD4AUFCjAA7lAAeiGiyhIqli1c5VU8BI4D0u-UdOJGNKHd9sKxsnHAR3PQNoMxdWYMtA+NCEESg5ZHYRCM8Ac29Y2xZbOMDkrI8DYxi7JAcrOnZ7R1gw7Mr8pAam+sakTLLwiuBoii6+oM0qK36WlNR0mnLI4Y7rfyoAFh71jYG0xA2CQeWAGVWp8agWCZnnVIBrFQBPczFWobOYyZ2roKpNvaPF7IN5zNpeL5jTLbTjsAbgkbINY2SydRoovbpa5LTyI76wmFw2apdKUHEGT4UNYE65QWF7UQUVBAnzHTyUpFTFG-fxFBlMqAssFDACG+TsAT8Fj2ChFFBIUAUYEQGgVOTlGUIhBkABMVURcOxNtwWEROIw6MJGEQkOpeOCAPL5RIBdjFFjJFBQDDkYXLKrmOL-LYSvnEtntSHoorbYPwoYB5BdYPbWrNO4R4AmfJ0P50JB0rl0Xbh73KlwltAqRD8QABBJnszE3f5sJwrm2qNY9hhywD0NWEPxAIEEDfyXCsGy2nALSA2vFLPfMlYH-EAQQSjmL5nnmq6Mbu95c1wDBBBuKP8rkQrNarh6F+XKKgq4gAEqIcGNqm9DZtpCMLZIIh0zCMsKFSJ8XFfU8XEYVEkFsIhek7fdQMfAdn3gKAoM0dFfyvEM+mQ5AwIHDZIPfVZ0QYPDeVSDMQKI1DEBYMihg-ZAYz6S8aF6N1CIfftEAAVQAfTfXRgFccAIF0IA"></iframe>
 
                     <aside class="notes">
-
+                        The most basic form of DAC is the Binary Weighted DAC that we also saw on lectures.
+                        It sums up the current contributions from each bit, weighted according to their binary
+                        significance
+                        and then we use operational amplifier to convert the summed current into a corresponding output
+                        voltage.
                     </aside>
                 </section>
 
@@ -135,16 +179,22 @@
                     <iframe style="width: 40rem; height: 20rem"
                         data-src="./circuitjs.html?hideMenu=true&hideSidebar=true&ctz=DwYwlgTgBAZgvAIgIwKgFwM6IAwDpsEECsqYIiSeATAVQOx0DM2AHFQGwCcndqIARoiLZUAB0EJhqAG4QhqALaYhAUwC0SFAD4AUFCjAA7lAAeiGiyhIqli1c5VU8BI4D0u-UdOJGNKHd9sKxsnHAR3PQNoMxdWYMtA+NCEESg5ZHYRCM8Ac29Y2xZbOMDkrI8DYxi7JAcrOnZ7R1gw7Mr8pAam+sakTLLwiuBoii6+oM0qK36WlNR0mnLI4Y7rfyoAFh71jYG0xA2CQeWAGVWp8agWCZnnVIBrFQBPczFWobOYyZ2roKpNvaPF7IN5zNpeL5jTLbTjsAbgkbINY2SydRoovbpa5LTyI76wmFw2apdKUHEGT4UNYE65QWF7UQUVBAnzHTyUpFTFG-fxFBlMqAssFDACG+TsAT8Fj2ChFFBIUAUYEQGgVOTlGUIhBkABMVURcOxNtwWEROIw6MJGEQkOpeOCAPL5RIBdjFFjJFBQDDkYXLKrmOL-LYSvnEtntSHoorbYPwoYB5BdYPbWrNO4R4AmfJ0P50JB0rl0Xbh73KlwltAqRD8QABBJnszE3f5sJwrm2qNY9hhywD0NWEPxAIEEDfyXCsGy2nALSA2vFLPfMlYH-EAQQSjmL5nnmq6Mbu95c1wDBBBuKP8rkQrNarh6F+XKKgq4gAEqIcGNqm9DZtpCMLZIIh0zCMsKFSJ8XFfU8XEYVEkFsIhek7fdQMfAdn3gKAoM0dFfyvEM+mQ5AwIHDZIPfVZ0QYPDeVSDMQKI1DEBYMihg-ZAYz6S8aF6N1CIfftEAAVQAfTfXRgFccAIF0IA"></iframe>
 
+                    <br> sample $ S_{(2)} = b_3 b_2 b_1 b_0 $
+                    <br> at bit $b_k$ resistor has tolerance $\epsilon_k$
+
                     $$
-                    S_{(2)} = b_3 b_2 b_1 b_0
-                    $$
-                    $$
-                    U_{out} = - R_f \frac{U_H}{8R} \bigg(S_{(10)} + b_3 8\epsilon_3 + b_2 4 \epsilon_2 + b_1 2
+                    U_{out} \overset{op-amp}{=} A (U_{+} - U_{-}) = ... = \\
+                    = - R_f \frac{U_H}{8R} \bigg(S_{(10)} + b_3 8\epsilon_3 + b_2 4
+                    \epsilon_2 + b_1 2
                     \epsilon_1 + b_0 \epsilon_0 \bigg)
                     $$
 
                     <aside class="notes">
-
+                        Let's do some analysis.
+                        If we denote sample value with S and resistor tolerance at bit-k with epsilon-k.
+                        We get the following formula.
+                        What we can observe is that contribution of tolerance is also binary weighted.
+                        The error of the resistor at MSB is the most significant.
                     </aside>
                 </section>
 
@@ -161,6 +211,10 @@
                     $$
 
                     <aside class="notes">
+                        It makes sense to require that the error introduced by the MSB stays at least below half of the
+                        LSB,
+                        ensuring that the overall DAC accuracy is maintained.
+                        We can see that the tolerance requirement scales with numbers of bits.
 
                     </aside>
                 </section>
@@ -177,14 +231,16 @@
                     </ul>
 
                     <aside class="notes">
-
+                        Another problem of naive binary weighted approach is that is hard to manufacture that many
+                        resistors with different resistance,
+                        but we can use a resistor ladder network, such as the R-2R DAC, to reduce the number of distinct
+                        resistor values required, making the design more practical and easier to manufacture.
                     </aside>
                 </section>
             </section>
 
             <section>
                 <section>
-                    Way to avoid MSB problem
                     <table style="font-size: 0.5em">
                         <thead>
                             <td>Pulse-Coded Modulation</td>
@@ -254,10 +310,18 @@
                             <td>0b1111</td>
                             <td>111 1111 1111 1111</td>
                         </tr>
+                        <tr>
+                            <td>multi-bit value</td>
+                            <td>local average</td>
+                        </tr>
                     </table>
 
                     <aside class="notes">
-
+                        One way to avoid problem of MSB is to have only one bit.
+                        We can achieve this by using Pulse-Density Modulation (PDM),
+                        where encoded value is represented by density (local average of pulses).
+                        But because we are streaming the signal over time,
+                        it is beneficially to have more equally distributed pulses.
                     </aside>
                 </section>
 
@@ -268,9 +332,7 @@
                         <pre><code data-trim data-noescape class="language-python">
 def delta_sigma_4b_1b_1st(input_value, num_samples = 15):
     MAX_VALUE = 0b1111
-    assert 0 <= input_value <= MAX_VALUE, (
-        f"Input value must be a 4-bit number (0-{MAX_VALUE})"
-    )
+    assert 0 <= input_value <= MAX_VALUE
     integrator = 0
     feedback = 0
     y = []
@@ -284,92 +346,96 @@ def delta_sigma_4b_1b_1st(input_value, num_samples = 15):
         # Noise feedback
         feedback = MAX_VALUE * y[-1]
     return y
+
+    # oversampling, noise shaping
                         </code></pre>
                         <img class="slide-corner-image"
                             style="background-color: rgba(255, 255, 255, 0.25); padding: 5px; margin: 0;"
                             src="./DSM.svg" alt="Delta sigma modulation diagram">
+                        <table style="font-size: 0.35em" class="slide-corner-table">
+                            <thead>
+                                <td>PCM</td>
+                                <td>∆ΣM</td>
+                            </thead>
+                            <tr>
+                                <td>0b0000</td>
+                                <td>000 0000 0000 0000</td>
+                            </tr>
+                            <tr>
+                                <td>0b0001</td>
+                                <td>000 0000 0000 0001</td>
+                            </tr>
+                            <tr>
+                                <td>0b0010</td>
+                                <td>000 0000 1000 0001</td>
+                            </tr>
+                            <tr>
+                                <td>0b0011</td>
+                                <td>000 0100 0010 0001</td>
+                            </tr>
+                            <tr>
+                                <td>0b0100</td>
+                                <td>000 1000 1000 1001</td>
+                            </tr>
+                            <tr>
+                                <td>0b0101</td>
+                                <td>001 0010 0100 1001</td>
+                            </tr>
+                            <tr>
+                                <td>0b0110</td>
+                                <td>001 0100 1010 0101</td>
+                            </tr>
+                            <tr>
+                                <td>0b0111</td>
+                                <td>001 0101 0101 0101</td>
+                            </tr>
+                            <tr>
+                                <td>0b1000</td>
+                                <td>010 1010 1010 1011</td>
+                            </tr>
+                            <tr>
+                                <td>0b1001</td>
+                                <td>010 1101 0110 1011</td>
+                            </tr>
+                            <tr>
+                                <td>0b1010</td>
+                                <td>011 0110 1101 1011</td>
+                            </tr>
+                            <tr>
+                                <td>0b1011</td>
+                                <td>011 0111 0111 0111</td>
+                            </tr>
+                            <tr>
+                                <td>0b1100</td>
+                                <td>011 1101 1110 1111</td>
+                            </tr>
+                            <tr>
+                                <td>0b1101</td>
+                                <td>011 1111 0111 1111</td>
+                            </tr>
+                            <tr>
+                                <td>0b1110</td>
+                                <td>011 1111 1111 1111</td>
+                            </tr>
+                            <tr>
+                                <td>0b1111</td>
+                                <td>111 1111 1111 1111</td>
+                            </tr>
+                        </table>
                     </div>
 
                     <aside class="notes">
+                        To achieve this we use delta-sigma modulation.
+                        Firstly we compute the difference (delta) with feedback
+                        then we sum (sigma) it into the accumulator (aka. integrator)
+                        then we quantize the accumulator to get the next bit (possibly pulse)
+                        and lastly this feedback the pulse into the next step (this is called noise shaping).
 
-                    </aside>
-                </section>
+                        Effectively accumulator accumulates the error between the desired input and the feedback.
+                        When accumulator reaches or surpasses full value we emit a pulse.
+                        This pulse is fed back, reducing the accumulated error by full value.
 
-                <section>
-                    <h2>Table</h2>
-                    <table style="font-size: 0.5em">
-                        <thead>
-                            <td>PCM</td>
-                            <td>∆ΣM</td>
-                        </thead>
-                        <tr>
-                            <td>0b0000</td>
-                            <td>000 0000 0000 0000</td>
-                        </tr>
-                        <tr>
-                            <td>0b0001</td>
-                            <td>000 0000 0000 0001</td>
-                        </tr>
-                        <tr>
-                            <td>0b0010</td>
-                            <td>000 0000 1000 0001</td>
-                        </tr>
-                        <tr>
-                            <td>0b0011</td>
-                            <td>000 0100 0010 0001</td>
-                        </tr>
-                        <tr>
-                            <td>0b0100</td>
-                            <td>000 1000 1000 1001</td>
-                        </tr>
-                        <tr>
-                            <td>0b0101</td>
-                            <td>001 0010 0100 1001</td>
-                        </tr>
-                        <tr>
-                            <td>0b0110</td>
-                            <td>001 0100 1010 0101</td>
-                        </tr>
-                        <tr>
-                            <td>0b0111</td>
-                            <td>001 0101 0101 0101</td>
-                        </tr>
-                        <tr>
-                            <td>0b1000</td>
-                            <td>010 1010 1010 1011</td>
-                        </tr>
-                        <tr>
-                            <td>0b1001</td>
-                            <td>010 1101 0110 1011</td>
-                        </tr>
-                        <tr>
-                            <td>0b1010</td>
-                            <td>011 0110 1101 1011</td>
-                        </tr>
-                        <tr>
-                            <td>0b1011</td>
-                            <td>011 0111 0111 0111</td>
-                        </tr>
-                        <tr>
-                            <td>0b1100</td>
-                            <td>011 1101 1110 1111</td>
-                        </tr>
-                        <tr>
-                            <td>0b1101</td>
-                            <td>011 1111 0111 1111</td>
-                        </tr>
-                        <tr>
-                            <td>0b1110</td>
-                            <td>011 1111 1111 1111</td>
-                        </tr>
-                        <tr>
-                            <td>0b1111</td>
-                            <td>111 1111 1111 1111</td>
-                        </tr>
-                    </table>
-
-                    <aside class="notes">
-
+                        Now if we simplify the code we get ...
                     </aside>
                 </section>
 
@@ -378,11 +444,40 @@ def delta_sigma_4b_1b_1st(input_value, num_samples = 15):
                         Delta Sigma DAC
                     </h2>
 
-                    <iframe class="r-stretch"
-                        data-src="./circuitjs.html?hideMenu=true&hideSidebar=true&ctz=DwYwlgTgBAZgvAIgIwKgFwM6IMwDokBMArAKYC0AHKmCIkbgdgGwCcLrFFLALEdyyiggARnRaoADqIREADKgBuEOqgC2mOuSQoAfACgoUYABkoAD0RkCBblFlQrRJndTwE8qBMTyA9PsMm5pbWttgEDsTOYa7ekrF+BkamFghWNg5hEU4ZBDHuccgICQHJwelMto7OFXkeXoXFRgDyQQgUsvaU9hTcFA7teYIYtPmNJgCGaCAAFq1plZlWsn1k0bCIuVDCYIjcitwqUAoA7CpjAGIArgA21wCCACYPJNApIVCZBMfha26b27siv4jFdbo9nq9EEhnKtwr0cnl-jsEHsxsZJjM5u0oOwHBUcUxEagASj9ocFEQzsDgAB3Vphey47DMAm1IGJWn0llMlnYIibNy+al0lLMqL8hxM-lssYiyxS8JkXHsGXCubKmHYlXrUZq0UEeyEPp88JG1UcuUIE1QI0fCXMKg6oUW+n2pgrbQ-d3mgKWsiej7uhwBs1O9m+uYhggrbGhwXhoyWhk2pj2B0pjzx2X0oPQtNB7A9H2JnPGnrB6MfIth7Mpf2VwuVW154ucuvN1P9Q2p1tJg02lg-ctIQe9+nDwdV2zcDpj0XlmedJDcaezmt6yzL1dLlcDgXxDepLd7rt7uebyuwlMI9cu9uV7suW8R+-G01Rfe6u8Xvr46FQGpnyMAAlOZ3neKxvigEJBkJKAaT+VxlAQaMQjXVRxjMBQqQ5SEUUWXE+EqbV4ygZDrFnMYAHNWiI4NnDo6FWzuAA7B5Wgg+FsFkSpejZKAwBYwExiaPDrSVZxuAIuCs0PbjeLfTo+KAtscH7MguPUgYVL7TpsXE7TZO-K0JX9QgbV3MzP2dF8oXMjtDWjc9kHM3EkGOZwSIPYyAz-SdAKM2yXJ+cIDTfZyIP-ML6Ii5YPlC9Jfm8oLov9ZxoqSr8UvSK8R0VTKbJLFI8oA2x3gC5KiqhSdcv8vYdI4nK-w8vF6sCqrkBa3F3i8rKOvcmFms8mTKtUlCctjTsumcvMbUrd441Gy1Zq6DM5sddqxoDXLLIKhMtt201LM9ZypMVXEzvizMltaS7kwyg1YsU6C4siJ7oOycCnFbEBaMswjjpG-IhBwXBsHIcQBOw9xcA6IZkI8BQHlB2RuKYPkKGOY4kExr5uEJMZxlaVMY3sY4eK7PJIYwqEiDUZF-TpqAqPGKEOnZxRkZh9nZBYXnoWwXoKBsdgiD5fbLXJypsSlm9NstEmcgAuKyAqvqxroiTlZWXrCuAPDFavWXYX48ief2miUkVzJFeUzaDZVm24r2si2Y52sylsXF5mgmxnJ9iDsRglS8ON7F2j067gfIg09d+lII9PROo48EY8HBpVqGh2RYdkeHYiOLmWFzpBsA8igmD4Ig81yajWmTqBE7t0azDAmrLy+TpiH4jBkT99ASEQYRAGCCfbW7rAhJ2wCJyYAnu+-qtBB4QYRACCCMe26QO0Z7TDaC97jZF+X4RAECCDeJ5Yaeg0grfsfnw-UCXofAACCfaAHsoBIITSSgDB6kENwZhNj1HkMCAIEgjj7xGEgPWPg376GAD4cAEB9BAA"></iframe>
+                    <small>as example of Oversampling DAC</small>
+
+                    <div class="code-over-iframe r-stretch">
+                        <iframe
+                            data-src="./circuitjs.html?hideMenu=true&hideSidebar=true&ctz=DwYwlgTgBAZgvAIgIwKgFwM6IMwDokBMArAKYC0AHKmCIkrtgQCyEAMBrSAnEkQGxECBVCABGiIl1QAHcQiKtUANwgTUAW0wTySFAD4AUFCjAAMlAAeiMkKZRWUG-3up4CRVGmJFAekPGzS2tbKEZHYj5Q4VhvGVi-IxNzKwQbZkcwp0iyRldYzzoEBIDk4PS+OyyoCrz3OOQi-xMAeSCEClYHSgcKJgpHDtqUKAxaOuKkgEM0EAALNrTKzI5+nOi3aNEwRCZlJjUoJQB2NQngADEAVwAba4BBABMHkmgUkLCCI4Io2s3thF2Zyut0ez1edGyYT6GXWiD+O0aiTM0zmCw6UC42QqGL4v1QWwRhyIB2OpyawAA7m1GA5MaFsJFMbVfOSqSlsAycfTIthBMzEQE2ThObzvmQ6aL+WchakJYJHHSmTFxqyForsuilW4WUiZTSoIR+qKDQQqMqdYLqfLDaF5QyzdqBSY9Xa+KtdN97VLVSkyB7Qm7HP7Dd7dQtg6aBg4Q+anZTqRwDXwHPakx5HdLqYGkMmA0beqHLezA9hekHI6XdrHM76bZXy-0c+n4j7rDam1G04XnQno1xPWXuLCVWH2YP+6Ey0xOt342O7NOukgmAuZ9XW6ll6ulyuDf3ZzK-buh52hwfw5G1kmYefa5Ho5FmyOi22K98cz916PX-1sR+al+AQAEoLCEIQ2F8UC2EMuJQBSGyuKoCCmrYa7qJMFhKGSSLggCmR0kQu7irBjpQEhQgzmcADmbSEZUH50Ums53AAdg8bTgdC2CsJUfT8lAYAsQiZzNLhxrEVATD4SR+QAPbYS+CDcbxRqJmQfGAT27JqVxamDJpc44HpKbyt0t44KZwZER65nIIQJqNrmMYZhu-p0kgRyMjJz5aXQ9l-hOAEud+dmet8KyfsFingR+EV+t5Fq+chrCqVB6S5AZMpxbFKWRS2IXgWEJ5rLZJ7YiEQX5YpxVFYFVZRUl4F-p5jiVT5hnIC1dIhFqVVJR5WJ2ANOK2eB6IdmZmVtB2NohM5fUdRN41OaapX2VeW43lNKSbRt1mELZUlinSR1RE+iUdad+oRTSo25dduURHd-QRGldhPQZIC0URBHWQlIg4Aw5BSAJWHuLgnTDBgSEeEoDxwrgXBcBQKNMLY2CEHwyNEHGkxtMmqzokcPFRrUIPoXQONQOo-x+lTVGTHQnTM8o8Pg8zKVI3wpafBQy4UMjaNxjKxOVETJMldtiAEzC1S5WQbUXTKjESTLxGzrhathKLW2keRHNxjRKQy2EMsaQ1wCa-Lpv3cOHhIUgBs1mUdh0osb22e7Y0ONBBm4Tr3RQB0XT6XrcIcBdX0pMHnYx+dANKUD4rUGDrAQ5wqDQ-kcOIFw6fsHwnxECjGOO4C5JG4gcdB50kkOgtFigRONirAQWPhFTpEYP8zCoGgJCIKIgDBBHGje+gQE7YOE7f-SMPdVv3g+AEEEo9N0gtrT-m-Hd3CC8DwgoiAIEEq-j1wU+BhBDhHMMXfz33++iIAAQRxgAsm0p0SR-83tbJUAkEJ7QoZeAaMqCw0RgGKCaAEaQhx8ijAUiYHwslyS-3-oSDAwCb6IDAfUfQiRoGwLqCMMYHA4xIMMMAHw4AICGCAA"></iframe>
+
+                        <pre>
+                        <code data-trim data-noescape class="language-python">
+accumulator += input_value
+
+if accumulator >= 15:
+    y = 1
+    accumulator -= 15
+else:
+    y = 0
+                        </code>
+                    </pre>
+                    </div>
 
                     <aside class="notes">
+                        This code that we can much easily implement in circuit.
+                        First adder is integration, up there is quantization (>= 15)
+                        and the second adder is feedback preparation using modulo 15 arithmetic.
 
+                        In the middle we get bitstream or pulse-density modulated (PDM) signal.
+
+                        Lastly the circuit needs reconstruction filter which is essentially low-pass filter.
+                        Here the capacitor plays does the averaging.
+                        The result is then amplified to the desired output voltage range (0–15 V) and passed through a
+                        second low-pass filter.
+
+                        Higher switching frequencies allow better ripple suppression.
+                        Large capacitors reduce ripple at the expense
+                        of slower response.
                     </aside>
                 </section>
 
@@ -390,10 +485,20 @@ def delta_sigma_4b_1b_1st(input_value, num_samples = 15):
                     <h2>∆Σ DAC→ADC</h2>
 
                     <iframe class="r-stretch"
-                        data-src="./circuitjs.html?hideMenu=true&hideSidebar=true&ctz=DwYwlgTgBAZgvAIgMwKgFwM6IIwDpvYBsADAOzYAsATABwCs51NhApgLQ2pgg4CcuzUtVJIK2OpV40UUEACNEdYqgAOChEtQA3CItQBbTIvYEEAPgBQUKMACGUAB44KFKFQo037tx9TwEylD6tjh0BmCIbOKoAOYhCNjESUnaACaRSLh0FKTEdIQ0VNikDFTk7JwA9JbWwADujs6uVEhUUJTNKbCIytVWNiCNCS5uSV6dgf6BPAG4yUnYXFrOWagYugFpPXPESNm5vFRUh63ZNDQUCH21DU4IRxPjPpzdm9c2t01ure2031R+HpXGofIbYP7YC6-TwtAGvXog4DQO7gmE-QjNVqAzZQDZEFLvYAAJSGVDGiWa+XaxEu8NQdSmBlsDmWCCiYUJMVJ3loxCex0I2IR-WAABEAGIAGzAKilAHsVEMkOC3BioEhSIRVbT-ItCZ9kCreeqVcq4Yz9UMxFqzVAKGMzULgSKSXdbUgSG5zuqSNjFlAGYhzXilPMmSyg6soHIwLYsPdVoSQGhkYpNeqaVBCN4kDS-agY4haWAAHaIGC2SUYFgGOVAqBaJB6BsUZtaOh6QkAGVsaBAAAshtnXLnXIQqaPsTJCwhaVpWxptIQ26RO4iALJD0htUdQXIjvN0wmbu6Ebfqsl7y+tSZA49bncevdPpAep330-nvZtEo7ujmu9ES5FERioNUOi9F4LURew7gebUTTaMCdUQXgmVCcJImiKA4hweZAi0dI2WIHY9hyPICiKEpt3IZ1alTBBwKhVF2guJ1cRwEhhRuJV0wFdV0xoW83kRA0NS1IT2gKKAhPfUSwSfcE+R+JS5JFMS2iUi9WJQkT1KVTSoSY3TuJsOM2hRRTLzJPlVNedxUAgOUy3uQInJgXV8Pw1A0H7SMOXklFpIpKTPFko8gNJckn3cTxsDfCL9LdT1+PEtxeEFRKeLdPiMrtb0BTU2oAEES1SK1vV3OgX0PXU6NBN1TSav8AL07KiwdZrEKKgYUytL9-ygf9lP-fNowiRcoFLctK2rWt60bNcksUGrXAYG1asA5bDRau01W-Hr6iGYb1UG-9PAOrKGsQd1BvdX0rqOu5ztOtoXo9KCtvajQ-goH4cjaP7WtMp6i3PIG7XBohDoNd7pJeoGYeOv4PqzHMCkO0UWElWwAE8ACEAFcPJYBj3rO9NLsZKBUkletfP81B+1ZALtoofbBoB17MexvGiZJhjrUQ-KLvBdjafpvyEzCKBmaW2oTyLAq8o8GEMUOhwhiiSR1Uk7WwN1mRqYwCaHPQFhEDkQAAgnq4BNbubWcnVJ39ZHTQ6SgE2g1pNALYQORAECCW37awyhRboKB9Yj5VPpxL37h9v25EAIIJg61ggPC9Vwo69Uh2Pjs3fctwBgglt4DIgnFU2AnB7oJFQYHapWFI8r4HUBmTIkHYNCptZEiFjWDYCKI+K5k1V9EmzMkWk1W2GPZJCfmrrVYXYjYjgJQKsOISTqq1NheCfPekYdxJJPtTwoh3vlj8e+fYq9Pk2Af0QTMcvDkjLrWX5GZ-M49YSIN76Z2NAvR+a8gxhktA7W0RR94PzgSfSICC9YIN8I9A0YDm5YPCnXWosFkEgKXuIRerUe7BAwkECa7JYjxESGGBsRF+4LD2IQXgiQN7-ncEcQUSYtawKIJHWBGV2Id1wF3A+SxtgD09kPLYs4sgtCILwEovB2bHDzNAyIGJPD5EvoQH4eikFsh0VmJepijEYK1tQMc5jM4GLblotkNi3CCLYC4hxxi2DkCQnrHxoxAG20wUIZofijS4K+tdExeVsFsK1C4QJTi2BxLtPaSODjUmJK3iYn4sSYlYisQ7AofIH7JPPjvLxxS7Q73Sf9CphTtG5MzmUkp6C8FROSWqUBhB9qzwaSY3p+8MniUqbkvWPTQlZO2skkBeUZkXRcJU-+v9hmLP6ck3JczTGFXWSE522dTGvy8XstKnSRx9PaaDNkeyL7pPKbHEGwSRgJPSSre0XilCPG8UaLolzMF73+C3TMq91kAuQi3GKBS-lazoINcF1cYrq0egAeXnp81x+8XGII9nWRchJSrlSKbktU1c4VIuptNWcqBcWs1qOXNkwj97uloIdeeWK3ECMytTdeNlbaum3rvJ8+tdEJV1JlQM9w-Ahm8kEZkLMglaykOc-eFxlIXMiVcg+UJX6R1VfsrxSrhYcDSY6dZhrQF6t5F4+hN9MwHyPptNqHSbV7iri6z5Xiub+KvmMHxnrzzovceeP1oKHXZy5h6s1UIub2viduA1Rk5mGoBp670KStVjhEes1WkM2juLTVm6FjcnwxpzSms10kXmxsyQa6SVSD6VveaCzM9aMqeGKR8zMVb0UdtDfEtJ1cu1NqLZEXgnManVovgawaEzI5jsBvUkdbITqzoPjO8lGr-mXludXS8EyPklonSdKdj0ex9kHA7Q+8SJ2HD5Ce-wcIZxzg7HixE4pCaSklMVVIqRSZa0tXrISMIImSvGkWW277P3ft-fPVZ2c6DarWQ+gsE1Ljdl7AOdO19H6R0npM7Ej7UPaAXDLLQy5JpaFXK+kUyKYUryXlSSEul-QYBmCDLsWHJKnIIKadVOIVA4Fthx0+2HQE8d8YEqAAmEhCc48pX+4n9Ue2k+xuTRrFOmuptJvU2Sm7okxI4xEAA1AAwkZgAytYkpdT-jsW4EGVALAUQACoAAUtg2ByAAJQKsbvRvNaSQWXPpe4kpJKTVi0evSpuapW6HTlFAFgLlwQywwNJjdCAHBwhU6gO4pVKxyi5OZsAMQSyVnMP0Woio+5rBmGSW2lQ5SIgS0lpWax0u6Sy6oQTQx8ZgEwCmFgth9AVesFVhs9ZWPyxsI1ywwBKjgAgJYIAA"></iframe>
+                        data-src="./circuitjs.html?hideMenu=true&hideSidebar=true&ctz=DwYwlgTgBAZgvAIgMwKgFwM6IIwDpvYBsADAOzYAsATABwCs51NhApgLQ2pgiI26FIKgmkiTEqhQgE46qEACNEdYqgAOihMtQA3CEtQBbTEvYEEAPgBQUKMACGUAB44KFKFQo13H959TwEFSgDOxxZYLBENmxwgHNQhGxiZOSdABMoqlwkAikpSWIaYkEkOkp2TgB6KxtgAHcnFzcqJCooSmbU2EQVautbEEbE13dk706ggKCeQNwU5OwubRdccIw9QPSeufEcqmJsKVJaFKEqBD7ahucEKh994nHfTm7Ny9trpvdW9tpv89evRqHyG2D+2BobjBXhaAKmF2BwGgN2h-yghGarX8PVQGyIqXewAASkMHu1iM06IRyRRsZsoHV4cE7I5lghorJCbFSfcik8qPk6UD+sAACIAMQANmBVFKAPaqIZ7dwYqBIUjUiS016LKDabD6QmfZBg9x85V7IUIkXGihENWmihjS2A621Ek3C0kM1eJAkOm6xmIOF45TzQwstlZcLyMB2LC3VZugZoZFKDVqinonxibUBXWxxDasAAO0QMDskowLEMcpxeqQ+j1FCb2johsRABk7GgQAALIaEHNZwhUzN5xAoKCFhDatut0gdkUAWUHx3HUFIWdzVsJq5uhHXrUex0ex93iP3iEPbVE1NIfrVfovK7Xt7obVIH7VH5ftW5KIjFq7RATQLzwoSDg3HczSqsqWp0lIEZhIYkTsjEqDxDg8xBNoGTssQOwtLk+QkEUJRlLShJpggqoQlC4KQlaUB4iQwpXEqGYCtS6rUkUf4gp6GZ8kQXj8a6Rqgo+YJnm0MkCfUSpyfsapyUxEmIsaPz0eiULqRBiLxm0KLSSpZLya8Hi4nKZa3EEEByjA+Y4ThqBoH2wZJpJKKEF4SRQr5UDiQZIoAcGYzYI+Hh+c+Gk2kq3rcWqXGCnFHFCZq+RQJ4MKpSFtQAIIlmkQw5RudCPjuOrJopnqmha9W-mlglFs69XtXCOKEiAqalUe34fmeTX5qgM7hKW5aVtWtb1tojaaDoLYLd5SiVVmDA8RSClaY1bQUHBw1dZpQyDT+bQfr6h1vMddXvre9X+s1tVKH8pTna9vnbSdfxnNl65nF9NwUP9PzA3tRCAy9vqBRd2VYk9xqw36XhDm4yMKaKLCSnYACeABCACuTksDRSMDRmb3MWkkr1u5nnhH2bKcjdRYHXt-WdddIqY9j+NEzAJOlfayplS6TLU7THmJgzTM1Ves5ge4WVlQhT2OEM0SUFIap8prEg61OTIYGhVnoCwiDyIAAQQ1erNya8DaoO3raNaK6UDG8G2poObCDyIAgQQ2xrBCeA6dBQHrYc5OB9Ye7cXs+-IgBBBIHdvBzCkLhwQVBh7QpDMbHpvexbgDBBDVYXsmOypsJXj35QMGtjrC4eV2CzEzEg2TsEhUBgGyhELKg6yzfhfBSCIdAUEcSBFLnxw1TRHJtE31eavDTIbHcBIs+hhSPBV1JsFIj775DO98k6XjRLvUAn09C-RWajxsA-ggTvSeLhlyGsvyMz8h36kwjoinviHE4mdvwnGYhvT+282DwXtH-GEEMEbf1AbrB+0VT6LzRNgyBT0oKZFAT8XBa9EDdxCChCIUQMJQCwokVyep8L9xSFIIQdAaCRS3K4WglBzjdQ1vAg+8E8r1nbp3Q+SxtgD3dhsXC+EO6UH3nQOgUgBROi-DQPOK12QYi8FSS+AhzqfRQXbXR6JiFmP0Vg6gbhDHhzMYY6x9wEE2PMZzdiLV2TkCXrrbxoxAFc3SlEUgoEn5+LwXXZ6OisrL2kNSVwASPFRLYHE7KTp7GgydFguxsSYmkMCZ4lJfIH5FMeBfbJ59CgZL2oUbJPwSm+UeJgkxURJDNF1m05KhBslwQzCkn4vE6k+Kfp0iJQCgk6NAVlFJ-9XDZNmW4fpt45ktJ0fU6ZZjuJYJCWjX+ZjX7bJGLxexvTumrLYDs7KVTSlXOjgU5JlyEn2OVlk85ygJjh3CV0SJxpq5RWIe8-4WD94qkWSC2EwKIGqj+ZqDECkADyC9AVUBcc4s5TI6zLUREVEqpj6nQuUUvOFbsJqzlQJi5moUBGmiSnA+qtAFIL1cSioRNLkHr2DA8GqHpqHXxBXrPRsV8xnKDLcfwoYGEhFZEuCZh8M7HI4OkwZ5yx67MWZCM8Kyfka1VQ6NoiqzytxVRnMBBrH5YKSGMQFh9j5bXOZak8por5Wrtdqu2YNNxOodZ69xNVfkeutR67xwLbWLIDa68ZhTdUeptfEuexrbHTOjfGt1UQyqpLlYm9FkbkllRjemkR9zfkgvzYrMGWD8heCebGtJiS-U6sCo08Olba3ApHLrFtjS21uGrYCrtbzHy9qzAkit34L7NsHbUlV35OmHzHVO1NFcVKzpkG0NpwKVLjursu4li6YW3ObpuhdObuy9gHHbI+8TrmqLKcesV040JznbAtPUhAZW2HFATSUkoCppDSILO2GrH7hyKOnAJAIZxUURJ+79v7-0Lzsa-Zu8qtXBlGo+mqp7+xB2vqapIqoxn3sg4tBc77gDwobqvfVY56IBkHjMJJnYcPmj6QQeqGpmKqBwJh5jTTdZseGZx7jhImOp2vkhzW9VUP0i4-c0TvLzReqznqoTRaTpUd0kCp6AA1AAwtpgAyhrdJTcTP5KCNwNDUAWAogAFQAAo7BsHkAASnrXbRuxCzO+q-u6pp0KlVGsieXRuqoW4+cvMZtF4dXG0aenKaztkwRrFk+yxAjgASyaCDcIqlY5TcgM2AWIJZKwWH6LURUfd6PBkILgFFeQGB3FYXkY4KBCSVDlIiBLLBbJ+Hdql7NCAMtqG40MPGYBMCphYHYAwZWbAVb1DHGYlLagdasMASo4AIBWCAA"></iframe>
 
                     <aside class="notes">
+                        Similarly we can also use delta-sigma to implement ADC
+                        op-amps are used to implement the subtracting integrator, comparator.
+                        we store the result and use it to obtain feedback of full value (15 V).
 
+                        Finally we have simple decimation stage where we reduce the high-rate delta-sigma bitstream
+                        to a lower-rate digital output suitable for further processing.
+
+                        We go bitstream to analog to bitstream, so let's cut out the middle man entirely
+                        and work directly with bitstreams.
+
+                        Well that is DSD.
                     </aside>
                 </section>
             </section>
@@ -411,14 +516,24 @@ def delta_sigma_4b_1b_1st(input_value, num_samples = 15):
                         <ul>
                             <li>DSD64 (64 × 44.1 kHz = 2.8224 MHz)</li>
                             <li>Direct Stream Transfer compression (×2-×3)</li>
+                            <li>Up to 6 channels of audio (for 5.1)</li>
                         </ul>
                     </li>
-                    <li>Up to 6 channels of audio (for 5.1)</li>
                 </ul>
 
                 <aside class="notes">
-
+                    Now we just need to burn this DSD onto special optical disc and we get SACD.
+                    Hybrid SACD also exists which contain HD layer with DSD and
+                    Red Book layer with standard PCM (this is for backwards compatibility with CD).
+                    SACD also uses Direct Stream Transfer (DST) compression to
+                    to be able to store up to 6 channels of audio.
                 </aside>
+            </section>
+
+            <section>
+                <h2>Noise shaping</h2>
+
+                <img src="./quantization_noise_spectra.svg" class="r-stretch">
             </section>
 
             <section>
@@ -430,13 +545,13 @@ def delta_sigma_4b_1b_1st(input_value, num_samples = 15):
                         10.1109/MSP.2003.1226728.</li>
                     <li> P. Nuijten and D. Reefman, “Why Direct Stream Digital (DSD) is the
                         best choice as a digital audio format.,” in Proc. AES Convention 110,
-                        May 2001, pp. 5396:1-8. [Online]. Available: https://aes.org/publicatio
-                        ns/elibrary-page/?id=9902 </li>
+                        May 2001, pp. 5396:1-8. [Online]. Available: https://aes.org/publications/elibrary-page/?id=9902
+                    </li>
                     <li> P. M. Aziz, H. V. Sorensen and J. vn der Spiegel, “An overview of
                         sigma-delta converters,” in IEEE Signal Processing Magazine, vol. 13,
                         no. 1, pp. 61-84, Jan. 1996, doi: 10.1109/79.482138.</li>
-                    <li> P. Thorpe et al., “DSD-Wide. A Practical Implementation for Profes-
-                        sional Audio.,” in Proc. AES Convention 110, May 2001, pp. 5377:1-12.
+                    <li> P. Thorpe et al., “DSD-Wide. A Practical Implementation for Professional Audio.,” in Proc. AES
+                        Convention 110, May 2001, pp. 5377:1-12.
                         [Online]. Available: https://aes.org/publications/elibrary-page/?id=9998 </li>
                     <li> S. Su, “Principles and Practices of High-Speed DAC Design: From
                         Conversion Fundamentals to Layout-Aware Implementation,” in IEEE

@@ -99,12 +99,12 @@ def delta_sigma_4b_1b_1st_circuit(
         accumulator += input_value
 
         if accumulator >= 15:
-            output_bit = 1
+            y = 1
             accumulator -= 15
         else:
-            output_bit = 0
+            y = 0
 
-        pdm_stream.append(output_bit)
+        pdm_stream.append(y)
 
     return pdm_stream
 

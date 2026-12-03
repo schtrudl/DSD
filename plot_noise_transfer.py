@@ -104,8 +104,8 @@ def plot_quantization_noise_spectra() -> None:
     axis.legend()
     figure.tight_layout()
     figure.savefig(
-        Path(__file__).with_name("quantization_noise_spectra.pdf"),
-        format="pdf",
+        Path(__file__).with_name("quantization_noise_spectra.svg"),
+        format="svg",
         bbox_inches="tight",
     )
     plt.show()
