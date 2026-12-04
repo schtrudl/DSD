@@ -219,7 +219,7 @@
                     </aside>
                 </section>
 
-                <section>
+                <!-- <section>
                     <h2>Resistor Ladder R-2R DAC</h2>
 
                     <iframe class="r-stretch"
@@ -236,11 +236,11 @@
                         but we can use a resistor ladder network, such as the R-2R DAC, to reduce the number of distinct
                         resistor values required, making the design more practical and easier to manufacture.
                     </aside>
-                </section>
+                </section> -->
             </section>
 
             <section>
-                <section>
+                <!--<section>
                     <table style="font-size: 0.5em">
                         <thead>
                             <td>Pulse-Coded Modulation</td>
@@ -323,7 +323,7 @@
                         But because we are streaming the signal over time,
                         it is beneficially to have more equally distributed pulses.
                     </aside>
-                </section>
+                </section> -->
 
                 <section>
                     <h2>Delta-Sigma Modulation</h2>
@@ -355,7 +355,7 @@ def delta_sigma_4b_1b_1st(input_value, num_samples = 15):
                         <table style="font-size: 0.35em" class="slide-corner-table">
                             <thead>
                                 <td>PCM</td>
-                                <td>∆ΣM</td>
+                                <td>PDM using 1st ∆ΣM</td>
                             </thead>
                             <tr>
                                 <td>0b0000</td>
@@ -421,10 +421,19 @@ def delta_sigma_4b_1b_1st(input_value, num_samples = 15):
                                 <td>0b1111</td>
                                 <td>111 1111 1111 1111</td>
                             </tr>
+                            <tr>
+                                <td>multi-bit value</td>
+                                <td>local average</td>
+                            </tr>
                         </table>
                     </div>
 
                     <aside class="notes">
+                        We try to avoid MSB problem using Pulse-Density Modulation (PDM),
+                        where encoded value is represented by density (local average of pulses).
+
+                        Because we will be streaming it would be nice to have pulses equally distributed.
+
                         To achieve this we use delta-sigma modulation.
                         Firstly we compute the difference (delta) with feedback
                         then we sum (sigma) it into the accumulator (aka. integrator)
@@ -503,6 +512,17 @@ else:
                 </section>
             </section>
 
+            <section>
+                <h2>Noise shaping</h2>
+
+                <img src="./quantization_noise_spectra.svg" class="r-stretch">
+
+                <aside class="notes">
+                    With noise shaping we shape the quantization noise to higher frequencies,
+                    effectively reducing the noise within the frequency band.
+                </aside>
+            </section>
+
             <section style="font-size: 0.7em;">
                 <h2>Packing it up into SACD</h2>
                 <small>Scarlet Book standard introduced by Sony and Philips in 1999</small>
@@ -531,9 +551,7 @@ else:
             </section>
 
             <section>
-                <h2>Noise shaping</h2>
 
-                <img src="./quantization_noise_spectra.svg" class="r-stretch">
             </section>
 
             <section>
