@@ -159,11 +159,18 @@
                 <section>
                     <h2>Binary Weighted DAC</h2>
 
-                    <small>as example of Nyquist DAC</small>
+                    <small>as example of Nyquist DAC
+
+                    </small>
 
                     <iframe class="r-stretch"
                         data-src="./circuitjs.html?hideMenu=true&hideSidebar=true&ctz=DwYwlgTgBAZgvAIgIwKgFwM6IAwDpsEECsqYIiSeATAVQOx0DM2AHFQGwCcndqIARoiLZUAB0EJhqAG4QhqALaYhAUwC0SFAD4AUFCjAA7lAAeiGiyhIqli1c5VU8BI4D0u-UdOJGNKHd9sKxsnHAR3PQNoMxdWYMtA+NCEESg5ZHYRCM8Ac29Y2xZbOMDkrI8DYxi7JAcrOnZ7R1gw7Mr8pAam+sakTLLwiuBoii6+oM0qK36WlNR0mnLI4Y7rfyoAFh71jYG0xA2CQeWAGVWp8agWCZnnVIBrFQBPczFWobOYyZ2roKpNvaPF7IN5zNpeL5jTLbTjsAbgkbINY2SydRoovbpa5LTyI76wmFw2apdKUHEGT4UNYE65QWF7UQUVBAnzHTyUpFTFG-fxFBlMqAssFDACG+TsAT8Fj2ChFFBIUAUYEQGgVOTlGUIhBkABMVURcOxNtwWEROIw6MJGEQkOpeOCAPL5RIBdjFFjJFBQDDkYXLKrmOL-LYSvnEtntSHoorbYPwoYB5BdYPbWrNO4R4AmfJ0P50JB0rl0Xbh73KlwltAqRD8QABBJnszE3f5sJwrm2qNY9hhywD0NWEPxAIEEDfyXCsGy2nALSA2vFLPfMlYH-EAQQSjmL5nnmq6Mbu95c1wDBBBuKP8rkQrNarh6F+XKKgq4gAEqIcGNqm9DZtpCMLZIIh0zCMsKFSJ8XFfU8XEYVEkFsIhek7fdQMfAdn3gKAoM0dFfyvEM+mQ5AwIHDZIPfVZ0QYPDeVSDMQKI1DEBYMihg-ZAYz6S8aF6N1CIfftEAAVQAfTfXRgFccAIF0IA"></iframe>
 
+                    <div style="font-size: 0.5em;">
+                        $$
+                        S_{(2)} = b_3 b_2 b_1 b_0
+                        $$
+                    </div>
                     <aside class="notes">
                         The most basic form of DAC is the Binary Weighted DAC that we also saw on lectures.
                         It sums up the current contributions from each bit, weighted according to their binary
@@ -179,7 +186,6 @@
                     <iframe style="width: 40rem; height: 20rem"
                         data-src="./circuitjs.html?hideMenu=true&hideSidebar=true&ctz=DwYwlgTgBAZgvAIgIwKgFwM6IAwDpsEECsqYIiSeATAVQOx0DM2AHFQGwCcndqIARoiLZUAB0EJhqAG4QhqALaYhAUwC0SFAD4AUFCjAA7lAAeiGiyhIqli1c5VU8BI4D0u-UdOJGNKHd9sKxsnHAR3PQNoMxdWYMtA+NCEESg5ZHYRCM8Ac29Y2xZbOMDkrI8DYxi7JAcrOnZ7R1gw7Mr8pAam+sakTLLwiuBoii6+oM0qK36WlNR0mnLI4Y7rfyoAFh71jYG0xA2CQeWAGVWp8agWCZnnVIBrFQBPczFWobOYyZ2roKpNvaPF7IN5zNpeL5jTLbTjsAbgkbINY2SydRoovbpa5LTyI76wmFw2apdKUHEGT4UNYE65QWF7UQUVBAnzHTyUpFTFG-fxFBlMqAssFDACG+TsAT8Fj2ChFFBIUAUYEQGgVOTlGUIhBkABMVURcOxNtwWEROIw6MJGEQkOpeOCAPL5RIBdjFFjJFBQDDkYXLKrmOL-LYSvnEtntSHoorbYPwoYB5BdYPbWrNO4R4AmfJ0P50JB0rl0Xbh73KlwltAqRD8QABBJnszE3f5sJwrm2qNY9hhywD0NWEPxAIEEDfyXCsGy2nALSA2vFLPfMlYH-EAQQSjmL5nnmq6Mbu95c1wDBBBuKP8rkQrNarh6F+XKKgq4gAEqIcGNqm9DZtpCMLZIIh0zCMsKFSJ8XFfU8XEYVEkFsIhek7fdQMfAdn3gKAoM0dFfyvEM+mQ5AwIHDZIPfVZ0QYPDeVSDMQKI1DEBYMihg-ZAYz6S8aF6N1CIfftEAAVQAfTfXRgFccAIF0IA"></iframe>
 
-                    <br> sample $ S_{(2)} = b_3 b_2 b_1 b_0 $
                     <br> at bit $b_k$ resistor has tolerance $\epsilon_k$
 
                     $$
@@ -522,12 +528,15 @@ else:
                 </aside>
             </section>
 
-            <section style="font-size: 0.7em;">
+            <section style="font-size: 0.6em;">
                 <h2>Packing it up into SACD</h2>
                 <small>Scarlet Book standard introduced by Sony and Philips in 1999</small>
 
                 <img style="margin: 0.2em 0;" src="./SACD-CD-layers.gif"
                     alt="SACD layering diagram showing the HD and Red Book layers">
+                <small>Source: E. Janssen and D. Reefman, “Super-audio CD: an introduction,” in IEEE
+                    Signal Processing Magazine, vol. 20, no. 4, pp. 83-90, July 2003, doi:
+                    10.1109/MSP.2003.1226728.</small>
 
                 <ul>
                     <li>Optical disc: 4.7 GB (HD layer) [+ 700 MB (Red Book layer)]</li>
